@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Potensi PKBU</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="favicon-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#15803d">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Potensi">
+<style>
+  body{margin:0;height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;
+       font-family:system-ui,sans-serif;background:linear-gradient(135deg,#16a34a,#065f46);color:#fff;text-align:center}
+  img{width:96px;height:96px;border-radius:22px;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+  a{display:inline-block;margin-top:20px;padding:12px 24px;background:#fbbf24;color:#064e3b;border-radius:12px;
+    font-weight:700;text-decoration:none}
+  p{opacity:.85;font-size:14px}
+</style>
+</head>
+<body>
+  <img src="icon-512.png" alt="">
+  <h2 style="margin:16px 0 4px">Potensi PKBU</h2>
+  <p>Membuka aplikasi…</p>
+  <a id="go" href="https://script.google.com/a/macros/bpjsketenagakerjaan.go.id/s/AKfycbzAZQRgqmXgjp7cc9R6Nj4y5Nd4PkGrnVutQ86LloHa9WhfbtyWtZobdkxQ-LGmP3Wy/exec">Buka Aplikasi</a>
+<script>
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
+  var app = document.getElementById('go').href;
+  // Saat dibuka dari icon Home Screen, langsung masuk ke aplikasi
+  var standalone = window.matchMedia('(display-mode: standalone)').matches || navigator.standalone;
+  if (standalone) setTimeout(function(){ location.href = app; }, 400);
+</script>
+</body>
+</html>
